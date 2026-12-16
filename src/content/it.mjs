@@ -100,16 +100,11 @@ export default {
   },
   home: {
     eyebrow: "Bonifacio · Corsica del Sud",
-    title: ["Scopri", "l’inaccessibile."],
-    subtitle: "Noleggio quad e buggy a Bonifacio",
+    title: ["Corsica", "selvaggia"],
     description:
-      "Il mare all’orizzonte. La macchia sotto le ruote. Un’altra Corsica ti aspetta.",
-    cta: "Scopri le nostre avventure",
-    strip: [
-      "Mare, macchia e montagna",
-      "Buggy con guida · Quad in autonomia",
-      "Aperti tutto l’anno",
-    ],
+      "Escursioni in buggy, noleggio quad e ville con piscina a Bonifacio, tra mare e macchia mediterranea.",
+    cta: "Le proposte",
+    offers: {"buggy": "Escursioni guidate", "quad": "Noleggio libero", "houses": "Piscina privata"},
     introLabel: "La Corsica, oltre i soliti percorsi",
     introTitle: "Lascia la strada.\nPorta con te l’emozione.",
     introText:
@@ -144,7 +139,7 @@ export default {
   },
   buggy: {
     eyebrow: "L’avventura con una guida",
-    title: "La macchia.\nE molto di più.",
+    title: "Escursioni\nin buggy",
     description:
       "In buggy da 2 a 5 posti, scopri tre percorsi diversi nell’estremo sud con una guida locale con diploma statale. Escursioni dedicate alla scoperta, al ritmo dei paesaggi.",
     facts: [
@@ -224,7 +219,7 @@ export default {
   },
   quad: {
     eyebrow: "La Corsica in libertà",
-    title: "Il tuo ritmo.\nLa tua avventura.",
+    title: "Noleggio\nquad",
     description:
       "Noleggia un quad a due posti senza guida. Ti aiutiamo a prendere confidenza con il mezzo; poi il roadbook ti accompagna attraverso la Corsica del Sud.",
     facts: ["2 posti", "Briefing e roadbook", "A partire da 140 €"],
@@ -309,8 +304,8 @@ export default {
     detail: "3h · Tramonto e bergerie · A partire da 260 €",
   },
   houses: {
-    eyebrow: "Le nostre ville a Bonifacio",
-    title: "Soggiorna nel cuore\ndell’estremo sud.",
+    eyebrow: "Ville Lavezzi e Cavallo",
+    title: "Le ville a\nBonifacio",
     description:
       "Tra querce e ulivi, vicino alla spiaggia di Canetto, due ville per prolungare la tua parentesi corsa.",
     label: "La tua casa in Corsica",
@@ -351,7 +346,7 @@ export default {
   },
   about: {
     eyebrow: "Marlène e Jean · Dal 2008",
-    title: "Una terra.\nUna storia di cuore.",
+    title: "La nostra\nstoria",
     description:
       "Dalle pietre di Bonifacio ai sentieri della macchia, Corsica Ranger nasce da un desiderio semplice: condividere la Corsica che amiamo.",
     label: "La storia di Corsica Ranger",
@@ -381,16 +376,16 @@ export default {
     closing: "La Corsica si scopre.\nE si condivide.",
   },
   gallery: {
-    eyebrow: "Il diario delle avventure",
-    title: "Sentieri.\nRicordi.",
+    title: "Galleria",
     description:
-      "Buggy, quad, luce della sera e ville corse: scopri le vere immagini di Corsica Ranger.",
+      "Tra sentieri in buggy, calette in quad e tramonti sulla macchia, scopri i dintorni di Bonifacio. Visita anche le ville Lavezzi e Cavallo.",
     categories: {
       all: "Tutto",
       buggy: "Buggy",
       quad: "Quad",
       corse: "Corsica",
       maisons: "Ville",
+      sunset: "Tramonto",
     },
     empty: "Nessuna foto in questa categoria.",
     social: "Seguici tra un’avventura e l’altra",
@@ -460,8 +455,8 @@ export default {
     ],
   },
   contact: {
-    eyebrow: "Contatti e prenotazioni",
-    title: "La tua avventura\ninizia qui.",
+    eyebrow: "Corsica Ranger · Bonifacio",
+    title: "Contatti e\nprenotazioni",
     description: "Un’uscita, un soggiorno, una domanda? Parliamone.",
     bookingTitle: "Chiama. Scrivi.\nAl resto pensiamo noi.",
     bookingText:

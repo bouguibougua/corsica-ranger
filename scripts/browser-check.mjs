@@ -60,6 +60,21 @@ async function menuChecks(page, label) {
     document.activeElement.getAttribute('aria-expanded') === 'false'));
 }
 
+async function coverChecks(page, lang, label) {
+  const links = await page.locator('#aventures a').evaluateAll(nodes => nodes.map(a => a.getAttribute('href')));
+  record(`${label}: all rental pages linked`, ['buggy', 'quad', 'houses'].every(key => links.includes(pathFor(key, lang))));
+  const active = page.locator('.cover-photo.is-current');
+  for (const index of [2, 3, 1]) {
+    await page.locator('[data-cover-next]').click();
+    record(`${label}: cover photo ${index}`, await active.evaluate(node =>
+      [...node.parentElement.children].indexOf(node) + 1) === index &&
+      await page.locator('[data-cover-index]').innerText() === '0' + index);
+  }
+  await page.keyboard.press('ArrowLeft');
+  record(`${label}: cover keyboard wraps`, await page.locator('[data-cover-index]').innerText() === '03');
+  await page.keyboard.press('ArrowRight');
+}
+
 async function galleryChecks(page, lang) {
   const label = `${lang} gallery 390`;
   await page.goto(base + pathFor('gallery', lang), { waitUntil: 'load' });
@@ -99,6 +114,9 @@ async function galleryChecks(page, lang) {
     await page.locator('[data-lightbox-close]').click();
     await frame(page);
   }
+  await page.locator('[data-filter="sunset"]').click();
+  const sunsets = await page.locator('a[data-gallery-item]:visible').evaluateAll(items => items.map(item => item.dataset.theme));
+  record(`${label}: sunset filter`, sunsets.length > 0 && sunsets.every(theme => theme === 'sunset'));
   for (const category of ['quad', 'corse', 'maisons', 'all']) {
     await page.locator(`[data-filter="${category}"]`).click();
     const categories = await page.locator('a[data-gallery-item]:visible').evaluateAll(items => items.map(item => item.dataset.category));
@@ -130,7 +148,7 @@ try {
           scrollWidth: document.documentElement.scrollWidth,
           badImages: [...document.querySelectorAll('main img')].filter(img => !img.complete || !img.naturalWidth).map(img => img.currentSrc || img.src),
           languageLinks: [...document.querySelectorAll('.language-picker .language-links a')].map(a => ({ lang: a.lang, href: a.getAttribute('href') })),
-          reserve: document.querySelector('.header-actions>a.button')?.getAttribute('href'),
+          reserve: document.querySelector('.mobile-menu-bottom > a.button')?.getAttribute('href'),
           tel: [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.getAttribute('href')),
           email: [...document.querySelectorAll('a[href^="mailto:"]')].map(a => a.getAttribute('href')),
           iframes: document.querySelectorAll('iframe').length,
@@ -146,10 +164,13 @@ try {
         record(`${prefix}: image loading`, audit.badImages.length === 0, audit.badImages.join(', '));
         record(`${prefix}: image alt`, audit.missingAlt === 0);
         record(`${prefix}: same page languages`, audit.languageLinks.length === 3 && audit.languageLinks.every(link => link.href === pathFor(key, link.lang)));
-        record(`${prefix}: reserve contact`, audit.reserve === pathFor('contact', lang));
+        record(`${prefix}: reserve contact`, audit.reserve === pathFor('contact', lang) + '#reservation');
         record(`${prefix}: official call/email`, audit.tel.includes('tel:+33495703620') && audit.tel.includes('tel:+33680437013') && audit.email.includes('mailto:corsicaranger2a@gmail.com'));
         record(`${prefix}: no map before consent`, audit.iframes === 0);
-        if (key === 'home') await menuChecks(page, prefix);
+        if (key === 'home') {
+          await menuChecks(page, prefix);
+          await coverChecks(page, lang, prefix);
+        }
         const faq = page.locator('.faq-item').first();
         if (await faq.count()) {
           await faq.locator('summary').click();
@@ -178,7 +199,10 @@ try {
     await page.goto(base + pathFor(key, 'fr'), { waitUntil: 'load' });
     for (const lang of ['en', 'it', 'fr']) {
       await page.locator('.language-picker summary').click();
-      await page.locator(`.language-picker a[lang="${lang}"]`).click();
+      await Promise.all([
+        page.waitForURL(base + pathFor(key, lang)),
+        page.locator(`.language-picker a[lang="${lang}"]`).click(),
+      ]);
       record(`${key}: navigate to ${lang}`, new URL(page.url()).pathname === pathFor(key, lang) && await page.locator('html').getAttribute('lang') === lang);
     }
   }

@@ -10,6 +10,16 @@
 function enhanceHeader() {
   const header = document.querySelector(".site-header");
   if (!header) return;
+  const picker = header.querySelector(".language-picker");
+  document.addEventListener("click", (event) => {
+    if (picker.open && !picker.contains(event.target)) picker.open = false;
+  });
+  picker.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && picker.open) {
+      picker.open = false;
+      picker.querySelector("summary").focus();
+    }
+  });
   let scheduled = false;
   const update = () => {
     header.classList.toggle("scrolled", window.scrollY > 24);
@@ -26,6 +36,46 @@ function enhanceHeader() {
     },
     { passive: true },
   );
+}
+
+function enhanceCover() {
+  const hero = document.querySelector(".home-hero");
+  if (!hero) return;
+  const slides = [...hero.querySelectorAll(".cover-photo")];
+  const controls = hero.querySelector(".cover-controls");
+  const index = controls.querySelector("[data-cover-index]");
+  const status = controls.querySelector("[data-cover-status]");
+  let current = 0;
+  function show(step) {
+    current = (current + step + slides.length) % slides.length;
+    slides.forEach((photo, i) => {
+      photo.classList.toggle("is-current", i === current);
+      photo.setAttribute("aria-hidden", String(i !== current));
+    });
+    index.textContent = String(current + 1).padStart(2, "0");
+    controls.style.setProperty("--progress", (current + 1) / slides.length);
+    if (step) status.textContent = `${current + 1} / ${slides.length} · ${slides[current].querySelector("img").alt}`;
+  }
+  controls.hidden = false;
+  show(0);
+  controls.querySelector("[data-cover-prev]").addEventListener("click", () => show(-1));
+  controls.querySelector("[data-cover-next]").addEventListener("click", () => show(1));
+  controls.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(-1);
+    if (event.key === "ArrowRight") show(1);
+  });
+  let start;
+  hero.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch" && event.isPrimary) start = event;
+  });
+  hero.addEventListener("pointercancel", () => { start = null; });
+  hero.addEventListener("pointerup", (event) => {
+    if (start?.pointerId !== event.pointerId) return;
+    const dx = event.clientX - start.clientX;
+    const dy = event.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) show(dx < 0 ? 1 : -1);
+  });
 }
 
 function enhanceReviews() {
@@ -216,7 +266,9 @@ function enhanceGallery() {
         });
         items.forEach((item) => {
           item.hidden =
-            category !== "all" && item.dataset.category !== category;
+            category !== "all" &&
+            item.dataset.category !== category &&
+            item.dataset.theme !== category;
         });
         updateCount();
         gallery.dispatchEvent(new CustomEvent("corsica:gallery-filter"));
@@ -351,6 +403,7 @@ function initialize() {
     element.textContent = year;
   });
   enhanceHeader();
+  enhanceCover();
   enhanceMenu();
   enhanceReveals();
   enhanceGallery();

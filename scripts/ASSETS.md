@@ -19,6 +19,12 @@ Barlow Condensed is the 700 Latin cut. Both are distributed under the SIL Open
 Font License: https://github.com/google/fonts/tree/main/ofl/manrope and
 https://github.com/google/fonts/tree/main/ofl/barlowcondensed.
 
+The header and hero use local Latin cuts from `@fontsource/unbounded` 5.3.1.
+The 700 cut is original. The 900 cut has overlapping contours merged with
+FontTools `removeOverlaps` so outlined letters render cleanly. The modified
+font's internal name is RangerDisplay. Both files and the SIL OFL license
+are in `public/assets/fonts/` and are independent of the photo build.
+
 For additions, use `npm run assets -- --only=photo-id,other-id` to regenerate only
 selected or new entries. Existing entries are reused from the photo manifest,
 so old HEIC files need not be decoded again. Editorial `photoAliases` in

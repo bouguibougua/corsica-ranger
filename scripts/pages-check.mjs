@@ -250,8 +250,8 @@ async function audit(page, key, lang, label, allImages = true) {
           loading: image.loading,
         })),
       heroLoaded:
-        document.querySelector(".hero-image > img")?.complete &&
-        document.querySelector(".hero-image > img")?.naturalWidth > 0,
+        document.querySelector(".hero-image img")?.complete &&
+        document.querySelector(".hero-image img")?.naturalWidth > 0,
       canonical: document.querySelector('link[rel="canonical"]')?.href,
       alternates: [
         ...document.querySelectorAll('link[rel="alternate"][hreflang]'),
@@ -303,14 +303,14 @@ async function audit(page, key, lang, label, allImages = true) {
     audit.styles,
   );
   record(
-    `${label}: both local fonts loaded`,
-    ["Barlow", "Manrope"].every((family) =>
+    `${label}: local fonts loaded`,
+    ["Barlow", "Manrope", "Unbounded"].every((family) =>
       audit.fonts.some(
         (font) => font.family === family && font.status === "loaded",
       ),
     ) &&
       audit.bodyFont.includes("Manrope") &&
-      audit.titleFont.includes("Barlow"),
+      audit.titleFont.includes(key === "gallery" ? "Manrope" : "Unbounded"),
     audit.fonts,
   );
   record(
@@ -673,7 +673,7 @@ try {
       await scenario(state.label, async () => {
         if (new URL(page.url()).pathname !== publicPath("gallery", "fr"))
           await visit(page, "gallery", "fr", state);
-        const headerBooking = page.locator(".header-actions > a.button");
+        const headerBooking = page.locator(`.desktop-nav a[href="${publicPath("contact", "fr")}"]`);
         const booking = (await headerBooking.isVisible())
           ? headerBooking
           : page.locator(

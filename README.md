@@ -28,11 +28,11 @@ Les photos WebP et polices locales sont déjà présentes. `npm run assets` perm
 ## Modifier
 
 - `src/content/fr.mjs`, `en.mjs`, `it.mjs` : textes et traductions, mêmes clés dans les trois fichiers.
-- `src/render.mjs` : gabarits communs, sections et pages.
+- `src/render.mjs` contient les gabarits communs, les sections et les pages. Modifiez `coverPhotos` et `mobileCover` pour changer les photos d’accueil. Dans la galerie, `highlights` choisit les premières photos et `sunsets` sélectionne les photos du filtre « Coucher de soleil ».
 - `src/routes.mjs` : URL par langue.
 - `src/styles.css` : direction graphique et adaptations d’écran.
 - `src/effects.css`, `src/motion.js` : effets de défilement, titres, photos et transitions, avec respect du mouvement réduit.
-- `src/client.js` : menu, galerie, lightbox et améliorations progressives.
+- `src/client.js` gère le menu, le diaporama manuel de l’accueil, les filtres et l’affichage des photos en grand.
 - `src/reviews.mjs` : sélection d’extraits d’avis vérifiés et note Google constatée ; sources dans `docs/reviews-sources.json`.
 - `scripts/photo-sources.mjs` : sélection des images, catégories et textes alternatifs.
 - `docs/AUDIT.md`, `docs/IMAGES.md`, `docs/sources.json` : audit, inventaire et provenance des informations.

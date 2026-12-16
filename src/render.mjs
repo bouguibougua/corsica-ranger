@@ -25,7 +25,10 @@ const icons = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
   close: '<path d="m5 5 14 14M19 5 5 19"/>',
-  menu: '<path d="M3 7h18M3 16h18"/>',
+  menu: '<path d="M1 7h22M1 12h22M1 17h22"/>',
+  buggy: '<path d="M14 22 17 7Q32 4 47 7l3 15M11 20l-4-1v-5l6 1 1 5 8 3h20l8-3 1-5 6-1v5l-4 1M9 22l13 3 2 7h16l2-7 13-3-3 12-10 4H22l-10-4zM14 27l5 2m31-2-5 2M29 27h6M10 27H6v15h10v-6m38-9h4v15H48v-6M25 22v-6h-5v6m24 0v-6h-5v6"/>',
+  quad: '<path d="M16 19 9 18l-5 7m44-6 7-1 5 7M15 7h8l4 5h10l4-5h8M23 18l1-5h16l1 5M12 21l10-2 10 3 10-3 10 2-8 9-5 6H25l-5-6zM18 24l5 2m23-2-5 2m-13 2h8m-7 4h6M17 29v12H6V29h9m32 0v12h11V29h-9M17 36l8 3m22-3-8 3"/>',
+  houses: '<path d="m4 23 19-16 19 16M8 20v16h30V20M26 10h18l15 13H40m15 0v13H38m-20 0V24h10v12M44 28h5v4h-5zM4 42q4-3 8 0t8 0 8 0 8 0 8 0 8 0 8 0M40 10V5h6v7"/>',
   instagram:
     '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
 };
@@ -106,16 +109,43 @@ export function renderPage({ page, lang, t, assets, siteUrl }) {
     "gallery",
     "contact",
   ];
-  const navLinks = () =>
-    navIds
-      .map(
-        (id) =>
-          `<a href="${url(id)}"${page === id ? ' aria-current="page"' : ""}>${E(t.nav[id])}</a>`,
-      )
-      .join("");
+  const wordmark = () => `<a class="wordmark" href="${url("home")}">
+    <span>Corsica</span> <span>Ranger<i aria-hidden="true"></i></span>
+  </a>`;
+  const navLinks = (ids = navIds, preview = false) =>
+    ids.map((id) => {
+      const scene = preview && page === "home" && {
+        buggy: photos.buggy, quad: photos.quad, houses: photos.cavallo,
+      }[id];
+      return `<a href="${url(id)}"${page === id ? ' aria-current="page"' : ""}${scene ? ` data-hero-scene="${E(scene.src)}" data-scene-srcset="${E(scene.srcset)}"` : ""}>${E(t.nav[id])}</a>`;
+    }).join("");
   const languageLinks = () =>
-    `<div class="language-links" role="group" aria-label="${E(t.ui.language)}">${languages.map((code) => `<a href="${publicPath(pathFor(page, code))}" lang="${code}" hreflang="${code}" aria-label="${{ fr: "Français", en: "English", it: "Italiano" }[code]}"${lang === code ? ' aria-current="true"' : ""}>${{ fr: "🇫🇷", en: "🇬🇧", it: "🇮🇹" }[code]} <span>${code.toUpperCase()}</span></a>`).join("")}</div>`;
-  const header = `<a class="skip-link" href="#main">${E(t.ui.skip)}</a><header class="site-header"><div class="header-inner"><a class="brand" href="${url("home")}">${logo()}</a><nav class="desktop-nav" aria-label="${E(t.nav.home)}">${navLinks()}</nav><div class="header-actions"><details class="language-picker"><summary aria-label="${E(t.ui.language)}">${{ fr: "🇫🇷", en: "🇬🇧", it: "🇮🇹" }[lang]} ${lang.toUpperCase()}<span aria-hidden="true">⌄</span></summary>${languageLinks()}</details>${button(url("contact"), t.nav.book, "small")}<button class="menu-toggle icon-button" data-menu-open aria-label="${E(t.ui.openMenu)}" aria-controls="mobile-menu" aria-expanded="false">${icon("menu")}</button></div></div></header><dialog id="mobile-menu" aria-label="${E(t.ui.openMenu)}"><div class="mobile-menu-top"><a class="brand" href="${url("home")}">${logo()}</a><button class="icon-button" data-menu-close aria-label="${E(t.ui.closeMenu)}">${icon("close")}</button></div><nav class="mobile-nav" aria-label="${E(t.ui.openMenu)}">${navLinks()}</nav><div class="mobile-menu-bottom">${languageLinks()}${button(url("contact"), t.nav.book)}<a class="mobile-phone" href="tel:+33495703620">04 95 70 36 20</a></div></dialog>`;
+    `<div class="language-links" role="group" aria-label="${E(t.ui.language)}">
+      ${languages.map((code) => `<a href="${publicPath(pathFor(page, code))}" lang="${code}" hreflang="${code}"${lang === code ? ' aria-current="true"' : ""}>
+        <span class="flag" aria-hidden="true"></span>
+        ${code.toUpperCase()}<span class="sr-only"> · ${{ fr: "Français", en: "English", it: "Italiano" }[code]}</span>
+      </a>`).join("")}
+    </div>`;
+  const header = `<a class="skip-link" href="#main">${E(t.ui.skip)}</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="menu-toggle icon-button" data-menu-open aria-label="${E(t.ui.openMenu)}" aria-controls="mobile-menu" aria-expanded="false">${icon("menu")}</button>
+        <nav class="desktop-nav" aria-label="${E(t.nav.home)}">
+          <div>${navLinks(["home", "buggy", "quad"], true)}</div>
+          ${wordmark()}
+          <div>${navLinks(["houses", "gallery", "contact"], true)}</div>
+        </nav>
+        <details class="language-picker">
+          <summary aria-label="${lang.toUpperCase()} · ${E(t.ui.language)}"><span class="flag" aria-hidden="true"></span>${lang.toUpperCase()}<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="2"/></svg></summary>
+          ${languageLinks()}
+        </details>
+      </div>
+    </header>
+    <dialog id="mobile-menu" aria-label="${E(t.ui.openMenu)}">
+      <div class="mobile-menu-top">${wordmark()}<button class="icon-button" data-menu-close aria-label="${E(t.ui.closeMenu)}">${icon("close")}</button></div>
+      <nav class="mobile-nav" aria-label="${E(t.ui.openMenu)}">${navLinks()}</nav>
+      <div class="mobile-menu-bottom">${languageLinks()}${button(url("contact") + "#reservation", t.nav.book)}<a class="mobile-phone" href="tel:+33495703620">04 95 70 36 20</a></div>
+    </dialog>`;
   const footer = `<footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><a href="${url("home")}">${logo()}</a><p class="footer-tagline">${E(t.footer.tagline)}</p><p>${E(t.footer.text)}</p></div><div class="footer-nav"><p class="eyebrow">${E(t.footer.explore)}</p>${navIds
     .filter((id) => id !== "home")
     .map((id) => `<a href="${url(id)}">${E(t.nav[id])}</a>`)
@@ -129,17 +159,78 @@ export function renderPage({ page, lang, t, assets, siteUrl }) {
       "",
     )}${languageLinks()}</div></div><div class="footer-bottom"><p>© <span data-year>${year}</span> Corsica Ranger · SARL Belle Île. ${E(t.footer.rights)}</p><div><a href="${url("legal")}">${E(t.footer.legal)}</a><a href="${url("privacy")}">${E(t.footer.privacy)}</a><a href="#top" aria-label="${E(t.ui.top)}">↑</a></div></div></div></footer>`;
   const lightbox = `<dialog id="lightbox" aria-label="${E(t.ui.enlarge)}"><div class="lightbox-toolbar"><span data-lightbox-counter></span><button class="icon-button" data-lightbox-close aria-label="${E(t.ui.close)}">${icon("close")}</button></div><div class="lightbox-body"><button class="icon-button lightbox-prev" data-lightbox-prev aria-label="${E(t.ui.previous)}">${arrow}</button><img data-lightbox-image alt=""><button class="icon-button lightbox-next" data-lightbox-next aria-label="${E(t.ui.next)}">${arrow}</button></div><p class="lightbox-caption" data-lightbox-caption></p><p class="sr-only" data-lightbox-status aria-live="polite"></p></dialog>`;
-  const hero = (item, data, { home = false, facts = [] } = {}) =>
-    `<section class="hero ${home ? "home-hero" : "page-hero"}" aria-labelledby="hero-title"><div class="hero-image">${photo(item, { eager: true, sizes: home ? "(max-width: 650px) 1900px, 100vw" : "(max-width: 650px) 1000px, 100vw", alt: item.alt[lang] })}</div><div class="hero-shade"></div><div class="hero-content container">${label(data.eyebrow)}${heading(data.title, "h1", "hero-title")}<p class="hero-description">${E(data.description)}</p><div class="hero-buttons">${button(home ? "#aventures" : "#details", home ? t.home.cta : t.ui.discover)}${button(url("contact"), t.ui.contact, "outline")}</div></div>${home ? `<div class="hero-bottom container"><p>${E(t.home.subtitle)}</p><a class="scroll-link" href="#aventures">${E(t.ui.scroll)}<span aria-hidden="true">↓</span></a><div class="hero-activity-nav">${["buggy", "quad"].map((id) => `<a href="${url(id)}" data-hero-scene="${E(photos[id].src)}" data-scene-srcset="${E(photos[id].srcset)}">${E(t.nav[id])}${arrow}</a>`).join("")}</div></div>` : ""}</section>${facts.length ? `<div class="facts-strip"><div class="container">${facts.map((fact, index) => `<p>${icon(index === 0 ? "pin" : index === 1 ? "check" : "sun")}<span>${E(fact)}</span></p>`).join("")}</div></div>` : ""}`;
+  const coverPhotos = [photos.hero, photos.quad, photos.cavallo];
+  const mobileCover = gallery.find((item) => item.id === "buggy-phares") || photos.hero;
+  const homeHero = () => `
+    <section class="hero home-hero" aria-labelledby="hero-title">
+      <div class="hero-image">
+        ${coverPhotos.map((item, index) => `<picture class="cover-photo${index === 0 ? " is-current" : ""}">
+          ${index === 0 ? `<source media="(max-width: 760px)" srcset="${E(mobileCover.srcset)}" sizes="900px">` : ""}
+          ${photo(item, {
+            eager: index === 0,
+            sizes: index === 2 ? "100vw" : "(max-width: 900px) 1700px, 100vw",
+          })}</picture>`).join("")}
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-content container">
+        <p class="eyebrow">${icon("pin")}${E(t.home.eyebrow)}</p>
+        ${heading(t.home.title, "h1", "hero-title")}
+        <p class="hero-description">${E(t.home.description)}</p>
+        <div class="hero-actions">
+          <div class="hero-buttons">
+            ${button("#aventures", t.home.cta, "to-offers")}
+            ${button(url("contact") + "#reservation", t.nav.book, "outline")}
+          </div>
+          <div class="cover-controls" hidden>
+            <div class="cover-progress" aria-hidden="true"><span data-cover-index>01</span><i></i>0${coverPhotos.length}</div>
+            <button type="button" class="icon-button" data-cover-prev aria-label="${E(t.ui.previous)}">${arrow}</button>
+            <button type="button" class="icon-button" data-cover-next aria-label="${E(t.ui.next)}">${arrow}</button>
+            <span class="sr-only" aria-live="polite" data-cover-status></span>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  const offerLinks = () => `
+    <nav class="offer-links" id="aventures" aria-label="${E(t.home.cta)}">
+      <div class="container">
+        ${Object.keys(t.home.offers).map((id) => `<a href="${url(id)}">
+          <svg class="rental-icon" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[id]}</svg>
+          <span><strong>${E(t.nav[id])}</strong>${E(t.home.offers[id])}</span>${arrow}
+        </a>`).join("")}
+      </div>
+    </nav>`;
+  const hero = (item, data, { facts = [] } = {}) => {
+    const actions = page === "houses"
+      ? data.villas.map((villa, index) => button(index ? "#cavallo" : "#lavezzi", villa.name, index ? "outline" : "")).join("")
+      : page === "contact"
+        ? button("#details", t.nav.book) + button("tel:+33495703620", t.ui.call, "outline")
+        : button("#details", t.ui.discover) + button(url("contact") + "#reservation", t.nav.book, "outline");
+    return `<section class="hero page-hero" aria-labelledby="hero-title">
+      <div class="hero-image">${photo(item, { eager: true, sizes: "(max-width: 650px) 1000px, 100vw" })}</div>
+      <div class="hero-shade"></div>
+      <div class="hero-content container">
+        ${label(data.eyebrow)}${heading(data.title, "h1", "hero-title")}
+        <p class="hero-description">${E(data.description)}</p>
+        <div class="hero-buttons">${actions}</div>
+      </div>
+    </section>${facts.length ? `<div class="facts-strip"><div class="container">${facts.map((fact, index) => `<p>${icon(index === 0 ? "pin" : index === 1 ? "check" : "sun")}<span>${E(fact)}</span></p>`).join("")}</div></div>` : ""}`;
+  };
   const activityCards = () =>
     `<div class="activity-grid">${["buggy", "quad"].map((id, index) => `<article class="activity-card" data-reveal><a class="activity-photo" href="${url(id)}" tabindex="-1" aria-hidden="true">${photo(photos[id], { sizes: "(max-width: 1200px) 1000px, 60vw" })}<span class="activity-number">0${index + 1}</span></a><div class="activity-content"><div><p class="eyebrow">${E(t.activities[`${id}Tag`])}</p>${heading(t.activities[id], "h3")}<p>${E(t.activities[`${id}Text`])}</p><p class="activity-info">${E(t.activities[`${id}Info`])}</p></div><div class="activity-bottom"><p class="activity-price"><span>${E(t.ui.from)}</span><strong>${id === "buggy" ? 180 : 140} €</strong></p>${button(url(id), t.activities[`${id}Cta`], "dark")}</div></div></article>`).join("")}</div>`;
   const sunsetSection = () =>
     `<section class="sunset-section"><div class="sunset-image">${photo(photos.sunset, { sizes: "(max-width: 650px) 1000px, 100vw" })}</div><div class="sunset-shade"></div><div class="container sunset-content" data-reveal>${label(t.sunset.eyebrow)}${heading(t.sunset.title)}<p>${E(t.sunset.description)}</p><p class="sunset-detail">${E(t.sunset.detail)}</p><p class="sunset-departure">${E(t.sunset.departure)}</p>${button(`${url("buggy")}#soir`, t.sunset.cta, "light")}</div></section>`;
+  // A sunset can also belong to a rental category.
+  const sunsets = new Set([
+    "hero", "sunset", "landscape", "buggy-phares", "buggy-soiree", "convoi-sunset",
+    "famille-buggy", "buggy-rouge", "ciel-orange", "retour-sunset", "piste-doree",
+    "quad-coucher-soleil", "social-convoi-soleil", "social-rzr-soleil",
+    "social-bergerie-soleil", "social-panorama-soleil", "social-general-soleil",
+  ]);
   const galleryItems = (items) =>
     items
       .map(
         (item) =>
-          `<a class="gallery-item" href="${E(item.src)}" data-gallery-item data-category="${E(item.category)}" data-caption="${E(item.alt[lang])}" aria-label="${E(`${t.ui.enlarge} : ${item.alt[lang]}`)}">${photo(item, { sizes: "(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" })}<span class="gallery-enlarge" aria-hidden="true">↗</span></a>`,
+          `<a class="gallery-item ${item.width < item.height ? "portrait" : item.width > item.height * 1.65 ? "panorama" : "landscape"}" href="${E(item.src)}" data-gallery-item data-category="${E(item.category)}"${sunsets.has(item.id) ? ' data-theme="sunset"' : ""} data-caption="${E(item.alt[lang])}" aria-label="${E(`${t.ui.enlarge} : ${item.alt[lang]}`)}">${photo(item, { sizes: "(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" })}<span class="gallery-enlarge" aria-hidden="true">↗</span></a>`,
       )
       .join("");
   const reviews = () => {
@@ -189,9 +280,25 @@ export function renderPage({ page, lang, t, assets, siteUrl }) {
     photos.raids || photos.buggy,
     photos.sunset,
   ];
+  // Bring each rental into the first rows while keeping every original photo.
+  const highlights = ["buggy-soiree", "quad-duo", "cavallo-1", "social-convoi-soleil", "social-quad-crique", "lavezzi-1", "famille-buggy", "raids", "quad-coucher-soleil"];
+  const galleryOrder = [
+    ...highlights.map((id) => gallery.find((item) => item.id === id)).filter(Boolean),
+    ...gallery.filter((item) => !highlights.includes(item.id)),
+  ];
+  const galleryIntro = () => `
+    <div class="hero gallery-cover">
+      <div class="hero-image">${photo(photos.story, { eager: true, sizes: "(max-width: 700px) 1000px, 100vw" })}</div>
+    </div>
+    <section class="section gallery-section" id="details" aria-labelledby="gallery-title">
+      <div class="container" data-gallery data-count-template="${E(t.ui.photoCount)}">
+        <div class="gallery-heading">
+          <h1 id="gallery-title">${E(t.gallery.title)}<br>Corsica Ranger<span>.</span></h1>
+          <p>${E(t.gallery.description)}</p>
+        </div>`;
   const content = {
     home: () =>
-      `${hero(photos.hero, t.home, { home: true })}<div class="experience-strip motion-drift"><div class="motion-drift-track">${[false, true].map((duplicate) => `<div class="motion-drift-group"${duplicate ? ' aria-hidden="true"' : ""}>${t.home.strip.map((item) => `<span>${E(item)}</span>`).join('<span class="strip-star" aria-hidden="true">✳</span>')}<span class="strip-star" aria-hidden="true">✳</span></div>`).join("")}</div></div><section class="section intro-section"><div class="container editorial-grid"><div class="editorial-copy" data-reveal>${label(t.home.introLabel)}${heading(t.home.introTitle)}<p>${E(t.home.introText)}</p><a class="text-link" href="${url("about")}">${E(t.home.introLink)}${arrow}</a></div><div class="intro-images" data-reveal><div class="intro-main">${photo(photos.introMain || photos.landscape)}</div><div class="intro-small">${photo(photos.introSmall || photos.quad)}</div><div class="location-stamp">${icon("pin")}<span>Bonifacio<br><strong>${E(t.region.south)}</strong></span></div></div></div></section><section class="section activities-section" id="aventures"><div class="container">${headingBlock(t.home.activitiesLabel, t.home.activitiesTitle, t.home.activitiesText)}${activityCards()}</div></section>${sunsetSection()}${housesPreview()}<section class="section home-gallery"><div class="container"><div class="split-heading">${headingBlock(t.home.galleryLabel, t.home.galleryTitle)}<a class="text-link" href="${url("gallery")}">${E(t.home.galleryCta)}${arrow}</a></div><div class="gallery-preview" data-gallery>${galleryItems([photos.buggy, photos.bergerie, photos.landscape, photos.quad])}</div></div></section>${reviews()}${faq(t.faq.items.slice(0, 6))}${contactBanner()}`,
+      `${homeHero()}${offerLinks()}<section class="section intro-section"><div class="container editorial-grid"><div class="editorial-copy" data-reveal>${label(t.home.introLabel)}${heading(t.home.introTitle)}<p>${E(t.home.introText)}</p><a class="text-link" href="${url("about")}">${E(t.home.introLink)}${arrow}</a></div><div class="intro-images" data-reveal><div class="intro-main">${photo(photos.introMain || photos.landscape)}</div><div class="intro-small">${photo(photos.introSmall || photos.quad)}</div><div class="location-stamp">${icon("pin")}<span>Bonifacio<br><strong>${E(t.region.south)}</strong></span></div></div></div></section><section class="section activities-section"><div class="container">${headingBlock(t.home.activitiesLabel, t.home.activitiesTitle, t.home.activitiesText)}${activityCards()}</div></section>${sunsetSection()}${housesPreview()}<section class="section home-gallery"><div class="container"><div class="split-heading">${headingBlock(t.home.galleryLabel, t.home.galleryTitle)}<a class="text-link" href="${url("gallery")}">${E(t.home.galleryCta)}${arrow}</a></div><div class="gallery-preview" data-gallery>${galleryItems([photos.buggy, photos.cavallo, photos.landscape, photos.quad])}</div></div></section>${reviews()}${faq(t.faq.items.slice(0, 6))}${contactBanner()}`,
     buggy: () =>
       `${hero(photos.buggy, t.buggy, { facts: t.buggy.facts })}${buggyOffers()}${sunsetSection()}${conditions(t.buggy)}${faq(t.faq.items.filter((_, i) => [0, 1, 3, 4, 6, 8].includes(i)))}<section class="related-section container"><p>${E(t.buggy.related)}</p>${button(url("quad"), t.activities.quadCta, "dark")}</section>${contactBanner()}`,
     quad: () =>
@@ -222,7 +329,7 @@ export function renderPage({ page, lang, t, assets, siteUrl }) {
     about: () =>
       `${hero(photos.story, t.about)}<section class="section about-story" id="details"><div class="container editorial-grid"><div class="editorial-copy" data-reveal>${label(t.about.label)}${heading(t.about.sectionTitle)}${t.about.paragraphs.map((p) => `<p>${E(p)}</p>`).join("")}</div><div class="editorial-image" data-reveal>${photo(photos.bergerie)}<span class="image-caption">Corsica Ranger · Bonifacio</span></div></div></section><section class="section timeline-section"><div class="container"><div class="timeline">${t.about.timeline.map((item) => `<article data-reveal><p class="timeline-year">${E(item.year)}</p><h2>${E(item.title)}</h2><p>${E(item.text)}</p></article>`).join("")}</div>${heading(t.about.closing, "p", "about-closing")}</div></section>${contactBanner()}`,
     gallery: () =>
-      `${hero(photos.sunset, t.gallery)}<section class="section gallery-section" id="details"><div class="container" data-gallery data-count-template="${E(t.ui.photoCount)}"><div class="gallery-controls"><div class="gallery-filters" role="group" aria-label="${E(t.nav.gallery)}">${Object.entries(
+      `${galleryIntro()}<div class="gallery-controls"><div class="gallery-filters" role="group" aria-label="${E(t.nav.gallery)}">${Object.entries(
         t.gallery.categories,
       )
         .map(
@@ -231,7 +338,7 @@ export function renderPage({ page, lang, t, assets, siteUrl }) {
         )
         .join(
           "",
-        )}</div><p class="small-text" aria-live="polite" data-gallery-count>${E(t.ui.photoCount.replace("{n}", gallery.length))}</p></div><div class="gallery-grid">${galleryItems(gallery)}</div></div></section><section class="social-section container">${headingBlock(t.gallery.socialText, t.gallery.social)}<div class="social-links">${Object.entries(
+        )}</div><p class="small-text" aria-live="polite" data-gallery-count>${E(t.ui.photoCount.replace("{n}", gallery.length))}</p></div><div class="gallery-grid">${galleryItems(galleryOrder)}</div></div></section>${reviews()}<section class="social-section container">${headingBlock(t.gallery.socialText, t.gallery.social)}<div class="social-links">${Object.entries(
         socialUrls,
       )
         .map(([name, href]) => external(href, name))
@@ -295,5 +402,5 @@ export function renderPage({ page, lang, t, assets, siteUrl }) {
         : []),
     ],
   };
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="site-base-path" content="${E(basePath)}"><title>${E(meta.title)}</title><meta name="description" content="${E(meta.description)}"><meta name="theme-color" content="#20352e"><meta name="robots" content="${page === "notFound" ? "noindex,follow" : "index,follow"}"><link rel="canonical" href="${E(canonical)}">${languages.map((code) => `<link rel="alternate" hreflang="${code}" href="${E(`${siteUrl}${pathFor(page, code)}`)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${E(`${siteUrl}${pathFor(page, "fr")}`)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Corsica Ranger"><meta property="og:locale" content="${E(t.locale)}"><meta property="og:title" content="${E(meta.title)}"><meta property="og:description" content="${E(meta.description)}"><meta property="og:url" content="${E(canonical)}"><meta property="og:image" content="${siteUrl}/assets/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${publicPath("/assets/favicon.png")}" type="image/png"><link rel="preload" href="${publicPath("/assets/fonts/barlow-condensed-latin.woff2")}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${publicPath("/assets/styles.css")}"><link rel="stylesheet" href="${publicPath("/assets/effects.css")}"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script><script type="application/ld+json">${JSON.stringify(breadcrumb).replace(/</g, "\\u003c")}</script><script src="${publicPath("/assets/motion.js")}" defer></script><script src="${publicPath("/assets/client.js")}" defer></script></head><body id="top" class="page-${page}">${header}<noscript><nav class="no-script-nav" aria-label="${E(t.nav.home)}">${navLinks()}${languageLinks()}</nav></noscript><main id="main">${content}</main>${["home", "buggy", "quad", "houses", "about", "gallery", "contact"].includes(page) ? marquee() : ""}${footer}${lightbox}</body></html>`;
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="site-base-path" content="${E(basePath)}"><title>${E(meta.title)}</title><meta name="description" content="${E(meta.description)}"><meta name="theme-color" content="#20352e"><meta name="robots" content="${page === "notFound" ? "noindex,follow" : "index,follow"}"><link rel="canonical" href="${E(canonical)}">${languages.map((code) => `<link rel="alternate" hreflang="${code}" href="${E(`${siteUrl}${pathFor(page, code)}`)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${E(`${siteUrl}${pathFor(page, "fr")}`)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Corsica Ranger"><meta property="og:locale" content="${E(t.locale)}"><meta property="og:title" content="${E(meta.title)}"><meta property="og:description" content="${E(meta.description)}"><meta property="og:url" content="${E(canonical)}"><meta property="og:image" content="${siteUrl}/assets/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${publicPath("/assets/favicon.png")}" type="image/png"><link rel="preload" href="${publicPath("/assets/fonts/unbounded-900.woff2")}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${publicPath("/assets/styles.css")}"><link rel="stylesheet" href="${publicPath("/assets/effects.css")}"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script><script type="application/ld+json">${JSON.stringify(breadcrumb).replace(/</g, "\\u003c")}</script><script src="${publicPath("/assets/motion.js")}" defer></script><script src="${publicPath("/assets/client.js")}" defer></script></head><body id="top" class="page-${page}">${header}<noscript><nav class="no-script-nav" aria-label="${E(t.nav.home)}">${navLinks()}${languageLinks()}</nav></noscript><main id="main">${content}</main>${["home", "buggy", "quad", "houses", "about", "gallery", "contact"].includes(page) ? marquee() : ""}${footer}${lightbox}</body></html>`;
 }

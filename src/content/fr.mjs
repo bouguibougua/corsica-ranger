@@ -99,17 +99,12 @@ export default {
     },
   },
   home: {
-    eyebrow: "Bonifacio · Corse du Sud",
-    title: ["Découvrez", "l’inaccessible."],
-    subtitle: "Location quad & buggy à Bonifacio",
+    eyebrow: "Bonifacio · Corse-du-Sud",
+    title: ["La Corse", "sauvage"],
     description:
-      "La mer à l’horizon. Le maquis sous les roues. Une autre Corse vous attend.",
-    cta: "Découvrir nos aventures",
-    strip: [
-      "Mer, maquis & montagne",
-      "Buggy accompagné · Quad en liberté",
-      "Ouvert toute l’année",
-    ],
+      "Randonnées en buggy, location de quad et maisons avec piscine à Bonifacio, entre mer et maquis.",
+    cta: "Nos locations",
+    offers: {"buggy": "Sorties guidées", "quad": "Location libre", "houses": "Villas avec piscine"},
     introLabel: "La Corse, hors des sentiers battus",
     introTitle: "Laissez la route.\nGardez l’émotion.",
     introText:
@@ -145,7 +140,7 @@ export default {
   },
   buggy: {
     eyebrow: "L’aventure accompagnée",
-    title: "Le maquis.\nEt bien au-delà.",
+    title: "Sorties\nen buggy",
     description:
       "En buggy de 2 à 5 places, découvrez trois parcours différents dans l’Extrême-Sud avec un moniteur local diplômé d’État. Des balades de découverte, au rythme des paysages.",
     facts: ["2 à 5 places", "Moniteur local BPJEPS", "À partir de 180 €"],
@@ -221,7 +216,7 @@ export default {
   },
   quad: {
     eyebrow: "La Corse en liberté",
-    title: "Votre rythme.\nVotre aventure.",
+    title: "Location\nde quad",
     description:
       "Louez un quad deux places sans moniteur. Nous vous accompagnons dans la prise en main ; le roadbook vous guide ensuite à travers la Corse du Sud.",
     facts: ["2 places", "Briefing & roadbook", "À partir de 140 €"],
@@ -306,8 +301,8 @@ export default {
     detail: "3h · Coucher de soleil & bergerie · À partir de 260 €",
   },
   houses: {
-    eyebrow: "Nos maisons à Bonifacio",
-    title: "Séjournez au cœur\nde l’Extrême-Sud.",
+    eyebrow: "Villas Lavezzi et Cavallo",
+    title: "Nos maisons\nà Bonifacio",
     description:
       "Au milieu des chênes et des oliviers, près de la plage de Canetto, deux maisons pour prolonger votre parenthèse corse.",
     label: "Votre adresse en Corse",
@@ -349,7 +344,7 @@ export default {
   },
   about: {
     eyebrow: "Marlène & Jean · Depuis 2008",
-    title: "Une terre.\nUne histoire de cœur.",
+    title: "Notre\nhistoire",
     description:
       "Des pierres de Bonifacio aux chemins du maquis, Corsica Ranger est né d’une envie simple : partager la Corse que nous aimons.",
     label: "L’histoire de Corsica Ranger",
@@ -379,16 +374,16 @@ export default {
     closing: "La Corse se découvre.\nElle se partage aussi.",
   },
   gallery: {
-    eyebrow: "Le carnet d’aventures",
-    title: "Des chemins.\nDes souvenirs.",
+    title: "Galerie",
     description:
-      "Buggys, quads, lumière du soir et maisons corses : découvrez les vraies images de Corsica Ranger.",
+      "Des pistes du maquis aux criques de Bonifacio, découvrez nos sorties en buggy et en quad. Poussez aussi la porte des villas Lavezzi et Cavallo.",
     categories: {
       all: "Tout",
       buggy: "Buggy",
       quad: "Quad",
       corse: "Corse",
-      maisons: "Villas",
+      maisons: "Maisons",
+      sunset: "Coucher de soleil",
     },
     empty: "Aucune photo dans cette catégorie.",
     social: "Retrouvez-nous entre deux aventures",
@@ -458,8 +453,8 @@ export default {
     ],
   },
   contact: {
-    eyebrow: "Contact & réservation",
-    title: "Votre aventure\ncommence ici.",
+    eyebrow: "Corsica Ranger · Bonifacio",
+    title: "Contact &\nréservation",
     description: "Une sortie, un séjour, une question ? Parlons-en simplement.",
     bookingTitle: "Appelez. Écrivez.\nOn s’occupe de la suite.",
     bookingText:

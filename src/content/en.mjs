@@ -99,16 +99,11 @@ export default {
   },
   home: {
     eyebrow: "Bonifacio · Southern Corsica",
-    title: ["Discover", "the wild beyond."],
-    subtitle: "Quad & buggy hire in Bonifacio",
+    title: ["Wild", "Corsica"],
     description:
-      "The sea on the horizon. The maquis beneath your wheels. Another side of Corsica awaits.",
-    cta: "Discover our adventures",
-    strip: [
-      "Sea, maquis & mountains",
-      "Guided buggy tours · Self-guided quads",
-      "Open all year",
-    ],
+      "Guided buggy tours, self-guided quad rides and villas with pools in Bonifacio, between the sea and the maquis.",
+    cta: "Explore rentals",
+    offers: {"buggy": "Guided tours", "quad": "Self-guided hire", "houses": "Private pools"},
     introLabel: "Corsica, off the beaten track",
     introTitle: "Leave the road.\nKeep the feeling.",
     introText:
@@ -143,7 +138,7 @@ export default {
   },
   buggy: {
     eyebrow: "Adventure with a local guide",
-    title: "Into the maquis.\nAnd beyond.",
+    title: "Guided\nbuggy tours",
     description:
       "Discover three different routes through southern Corsica in a 2–5 seat buggy with a local, state-qualified guide. These outings are about discovering the landscape at an easy pace.",
     facts: ["2–5 seats", "Local BPJEPS-qualified guide", "From €180"],
@@ -219,7 +214,7 @@ export default {
   },
   quad: {
     eyebrow: "Corsica, at your own pace",
-    title: "Your pace.\nYour adventure.",
+    title: "Quad\nrental",
     description:
       "Hire a two-seat quad without a guide. We help you get comfortable with the vehicle, then your roadbook guides you through southern Corsica.",
     facts: ["2 seats", "Briefing & roadbook", "From €140"],
@@ -303,8 +298,8 @@ export default {
     detail: "3h · Sunset & bergerie · From €260",
   },
   houses: {
-    eyebrow: "Our villas in Bonifacio",
-    title: "Stay in the heart\nof southern Corsica.",
+    eyebrow: "Villas Lavezzi and Cavallo",
+    title: "Our villas\nin Bonifacio",
     description:
       "Among oak and olive trees, near Canetto beach, two villas invite you to linger on the island.",
     label: "Your place in Corsica",
@@ -345,7 +340,7 @@ export default {
   },
   about: {
     eyebrow: "Marlène & Jean · Since 2008",
-    title: "One island.\nA story of belonging.",
+    title: "Our\nstory",
     description:
       "From Bonifacio stone to maquis trails, Corsica Ranger began with a simple wish: to share the Corsica we love.",
     label: "The Corsica Ranger story",
@@ -375,16 +370,16 @@ export default {
     closing: "Corsica is for discovering.\nAnd for sharing.",
   },
   gallery: {
-    eyebrow: "The adventure journal",
-    title: "Trails.\nMemories.",
+    title: "Gallery",
     description:
-      "Buggies, quads, evening light and Corsican villas: explore authentic photos from Corsica Ranger.",
+      "See the trails from a buggy, explore the coves by quad and watch the sun set over the maquis. Take a look inside Villas Lavezzi and Cavallo in Bonifacio.",
     categories: {
       all: "All",
       buggy: "Buggy",
       quad: "Quad",
       corse: "Corsica",
       maisons: "Villas",
+      sunset: "Sunset",
     },
     empty: "No photos in this category.",
     social: "Join us between adventures",
@@ -453,8 +448,8 @@ export default {
     ],
   },
   contact: {
-    eyebrow: "Contact & booking",
-    title: "Your adventure\nstarts here.",
+    eyebrow: "Corsica Ranger · Bonifacio",
+    title: "Contact &\nbooking",
     description: "An outing, a stay, a question? Let’s talk.",
     bookingTitle: "Call. Email.\nWe’ll take it from there.",
     bookingText:

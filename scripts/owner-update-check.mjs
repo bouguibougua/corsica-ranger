@@ -219,7 +219,7 @@ async function commercialChecks(page, key, lang, label) {
     const userPhotos = Object.entries(photoProvenance).filter(([, source]) => source.kind === 'user').map(([id]) => gallery.find(photo => photo.id === id)?.src);
     record(`${label}: gallery at least 46 photos`, hrefs.length >= 46 && hrefs.length === gallery.length, hrefs.length);
     record(`${label}: new owner photos in gallery`, userPhotos.length >= 12 && userPhotos.every(src => src && hrefs.includes(src)), { count: userPhotos.length, missing: userPhotos.filter(src => !src || !hrefs.includes(src)) });
-    record(`${label}: translated Villas filter`, normalize(await page.locator('[data-filter="maisons"]').textContent()) === (lang === 'it' ? 'Ville' : 'Villas'));
+    record(`${label}: translated Villas filter`, normalize(await page.locator('[data-filter="maisons"]').textContent()) === t.nav.houses);
   }
 }
 
@@ -233,9 +233,9 @@ async function routeAudit(page, response, key, lang, label) {
       badImages: [...document.querySelectorAll('main img')].filter(img => !img.complete || !img.naturalWidth).map(img => img.currentSrc || img.src),
       missingAlt: [...document.querySelectorAll('img')].filter(img => !img.hasAttribute('alt')).length,
       pauseButtons: document.querySelectorAll('[data-motion-toggle]').length,
-      header: [...document.querySelectorAll('.header-inner > .brand, .header-actions > *')].filter(visible).map(element => ({ selector: element.className, ...bounds(element) })),
+      header: [...document.querySelectorAll('.header-inner > *')].filter(visible).map(element => ({ selector: element.className, ...bounds(element) })),
       links: [...document.querySelectorAll('.language-picker .language-links a')].map(a => ({ lang: a.lang, href: a.getAttribute('href') })),
-      reserve: document.querySelector('.header-actions > a.button')?.getAttribute('href'),
+      reserve: document.querySelector('.mobile-menu-bottom > a.button')?.getAttribute('href'),
       hiddenReveals: [...document.querySelectorAll('[data-reveal]')].filter(visible).filter(element => Number(getComputedStyle(element).opacity) < .95).map(element => element.className),
       clippedTitles: [...document.querySelectorAll('.motion-line-inner')].filter(visible).filter(element => {
         const matrix = getComputedStyle(element).transform;
@@ -255,7 +255,7 @@ async function routeAudit(page, response, key, lang, label) {
   record(`${label}: header inside viewport`, audit.header.every(item => item.left >= -1 && item.right <= audit.width + 1 && item.height > 0), audit.header);
   record(`${label}: header controls do not overlap`, audit.header.every((item, i) => audit.header.slice(i + 1).every(other => item.right <= other.left + 1 || other.right <= item.left + 1)), audit.header);
   record(`${label}: translated page language links`, audit.links.length === 3 && audit.links.every(link => link.href === pathFor(key, link.lang)));
-  record(`${label}: reserve contact`, audit.reserve === pathFor('contact', lang));
+  record(`${label}: reserve contact`, audit.reserve === pathFor('contact', lang) + '#reservation');
   record(`${label}: no pause control`, audit.pauseButtons === 0);
   record(`${label}: all scrolled content revealed`, audit.hiddenReveals.length === 0 && audit.clippedTitles.length === 0, { hidden: audit.hiddenReveals, clipped: audit.clippedTitles });
   const serverTitles = await page.evaluate(async () => {
